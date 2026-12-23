@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         label 'windows-agent'
@@ -14,7 +15,7 @@ pipeline {
         stage('Build') {
             steps {
                 dir('Task3-Java-Gradle') {
-                    bat 'gradlew.bat :app:clean :app:build'
+                    bat '"C:\\Users\\Admin\\Task3-Java-Gradle\\gradle-8.14.3\\bin\\gradle.bat" :app:clean :app:build'
                 }
             }
         }
@@ -22,7 +23,7 @@ pipeline {
         stage('Test') {
             steps {
                 dir('Task3-Java-Gradle') {
-                    bat 'gradlew.bat :app:test'
+                    bat '"C:\\Users\\Admin\\Task3-Java-Gradle\\gradle-8.14.3\\bin\\gradle.bat" :app:test'
                 }
             }
         }
