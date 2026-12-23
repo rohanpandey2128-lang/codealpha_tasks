@@ -1,0 +1,39 @@
+pipeline {
+    agent {
+        label 'windows-agent'
+    }
+
+    stages {
+        stage('Project Info') {
+            steps {
+                echo 'CodeAlpha Java Gradle Project'
+                echo 'Building Java Task Manager Application'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir('Task3-Java-Gradle') {
+                    bat 'gradlew.bat :app:clean :app:build'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir('Task3-Java-Gradle') {
+                    bat 'gradlew.bat :app:test'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Java Gradle CI/CD Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Please check the build logs.'
+        }
+    }
+}
